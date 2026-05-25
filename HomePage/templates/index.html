@@ -1,0 +1,130 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mk Arpon</title>
+    {% tailwind_css %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <style>
+      .mobile-link:hover {
+        padding-left: 10px;
+        color: #2563eb;
+        transition: all 0.3s ease;
+      }
+    </style>
+  </head>
+  <body>
+    {% block nav %}
+      <nav class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-7xl">
+        <div class="backdrop-blur-md bg-white/70 border border-white/20 shadow-2xl rounded-2xl px-6 py-3 flex items-center justify-between">
+          <!-- Brand/Initials -->
+          <div class="text-xl font-black tracking-tighter text-gray-900">
+            MK<span class="text-blue-600">.</span>
+          </div>
+
+          <!-- Desktop Menu (Hidden on Mobile) -->
+          <ul class="hidden lg:flex items-center gap-6 text-sm font-medium text-gray-700">
+            <li>
+              <a href="#" class="hover:text-blue-600 transition-colors">Home</a>
+            </li>
+            <li>
+              <a href="#" class="hover:text-blue-600 transition-colors">About</a>
+            </li>
+            <li>
+              <a href="#" class="hover:text-blue-600 transition-colors">Research & Projects</a>
+            </li>
+            <li>
+              <a href="#" class="hover:text-blue-600 transition-colors">Skills</a>
+            </li>
+            <li>
+              <a href="#" class="hover:text-blue-600 transition-colors">Publications & Reports</a>
+            </li>
+            <li>
+              <a href="#" class="hover:text-blue-600 transition-colors">Training & Certifications</a>
+            </li>
+            <li>
+              <a href="#" class="hover:text-blue-600 transition-colors">Achievements</a>
+            </li>
+            <li>
+              <a href="#" class="hover:text-blue-600 transition-colors">Field Gallery</a>
+            </li>
+            <li>
+              <a href="#" class="hover:text-blue-600 transition-colors">Contact</a>
+            </li>
+            <li>
+              <a href="#" class="px-4 py-2 bg-gray-900 text-white rounded-xl hover:bg-blue-600 transition-all shadow-lg">Download CV</a>
+            </li>
+          </ul>
+
+          <!-- Mobile Toggle Button (Three Dots) -->
+          <button id="menu-btn" class="lg:hidden p-2 hover:bg-black/5 rounded-lg transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-gray-900">
+              <circle cx="12" cy="12" r="1" />
+              <circle cx="19" cy="12" r="1" />
+              <circle cx="5" cy="12" r="1" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mobile Fullscreen Menu -->
+        <div id="mobile-menu" class="hidden absolute top-20 left-0 w-full bg-white/90 backdrop-blur-xl border border-gray-100 rounded-3xl p-8 shadow-2xl lg:hidden transition-all duration-300">
+          <ul class="flex flex-col gap-6 text-2xl font-bold text-gray-900">
+            <li>
+              <a href="#" class="mobile-link">Home</a>
+            </li>
+            <li>
+              <a href="#" class="mobile-link">About</a>
+            </li>
+            <li>
+              <a href="#" class="mobile-link">Research & Projects</a>
+            </li>
+            <li>
+              <a href="#" class="mobile-link">Publications & Reports</a>
+            </li>
+            <li>
+              <a href="#" class="mobile-link">Skills</a>
+            </li>
+            <li>
+              <a href="#" class="mobile-link text-blue-600">Download CV</a>
+            </li>
+            <hr class="border-gray-200" />
+            <div class="grid grid-cols-2 gap-4 text-sm font-normal text-gray-500">
+              <li>
+                <a href="#">Publications</a>
+              </li>
+              <li>
+                <a href="#">Training</a>
+              </li>
+              <li>
+                <a href="#">Achievements</a>
+              </li>
+              <li>
+                <a href="#">Gallery</a>
+              </li>
+            </div>
+          </ul>
+        </div>
+      </nav>
+    {% endblock %}
+
+    {% block main %}
+      <main class="w-full h-screen flex flex-col md:flex-row">
+        <div class="w-full md:w-1/2 h-full flex items-center justify-center p-4">
+          <img src="{{ home.url }}" alt="Home Image" class="max-w-full max-h-full object-contain rounded-2xl shadow-2xl transition-all duration-300 hover:scale-105" />
+        </div>
+
+        <div class="w-full md:w-1/2 h-1/2 gap-4 md:h-full flex flex-col justify-center">
+          <h3 class="font-bold ml-5 md:ml-0 text-3xl">Hello I'm</h3>
+          
+          <h1 class="font-bold ml-5 text-[2.4rem] md:ml-0 md:text-5xl">Mostofa Kamal Orpon</h1>
+
+          <h4 class="font-bold ml-5 md:ml-0 text-3xl">and I'm a {{ home.title }}</h4>
+        </div>
+      </main>
+    {% endblock %}
+
+    <script src="{% static 'js/index.js' %}?v=1.1"></script>
+  </body>
+</html>
