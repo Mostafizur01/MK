@@ -25,4 +25,16 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
         console.error("HTML Elements missing: Check if IDs 'menu-btn' and 'mobile-menu' exist.");
     }
+
+    const phrases = JSON.parse(document.getElementById('phrases-data').textContent);
+    
+    const textElement = document.getElementById('typing-text');
+    let phraseIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+
+    function type() {
+        const currentPhrase = phrases[phraseIndex];
+    }
+    type();
 });

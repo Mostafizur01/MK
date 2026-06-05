@@ -1,0 +1,90 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact</title>
+    {% tailwind_css %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  </head>
+  <body>
+    {% block nav %}
+      {% include 'theam.html' %}
+    {% endblock %}
+    <main class="mt-30 m-10">
+      <h1 class="text-5xl font-bold">Contact Me</h1>
+      <p class="mt-10">{{ contact.description }}</p>
+
+      <div class="mt-10 gap-6 flex flex-wrap items-center justify-center">
+        {% if contact %}
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <a href="mailto:{{ contact.email }}" class="group flex items-center gap-4 p-6 border rounded-2xl hover:bg-blue-50 transition-all duration-300 shadow-sm hover:shadow-lg">
+              <i class="fa-solid fa-envelope text-2xl text-blue-600"></i>
+              <div>
+                <p class="text-sm text-gray-500">Email</p>
+                <p class="font-bold text-gray-800">{{ contact.email }}</p>
+              </div>
+            </a>
+
+            <a href="{{ contact.linkedin }}" target="_blank" class="group flex items-center gap-4 p-6 border rounded-2xl hover:bg-blue-700 transition-all duration-300 shadow-sm hover:shadow-lg">
+              <i class="fa-brands fa-linkedin text-2xl text-blue-600 group-hover:text-white"></i>
+              <span class="font-bold text-gray-800 group-hover:text-white">LinkedIn</span>
+            </a>
+
+            <a href="{{ contact.facebook }}" target="_blank" class="group flex items-center gap-4 p-6 border rounded-2xl hover:bg-blue-800 transition-all duration-300 shadow-sm hover:shadow-lg">
+              <i class="fa-brands fa-facebook text-2xl text-blue-800 group-hover:text-white"></i>
+              <span class="font-bold text-gray-800 group-hover:text-white">Facebook</span>
+            </a>
+
+            <a href="{{ contact.github }}" target="_blank" class="group flex items-center gap-4 p-6 border rounded-2xl hover:bg-gray-800 transition-all duration-300 shadow-sm hover:shadow-lg">
+              <i class="fa-brands fa-github text-2xl text-gray-800 group-hover:text-white"></i>
+              <span class="font-bold text-gray-800 group-hover:text-white">GitHub</span>
+            </a>
+
+            <a href="{{ contact.unv }}" target="_blank" class="group flex items-center gap-4 p-6 border rounded-2xl hover:bg-green-700 transition-all duration-300 shadow-sm hover:shadow-lg">
+              <i class="fa-solid fa-university text-2xl text-green-700 group-hover:text-white"></i>
+              <span class="font-bold text-gray-800 group-hover:text-white">University</span>
+            </a>
+
+            <a href="{{ contact.researchProfle }}" target="_blank" class="group flex items-center gap-4 p-6 border rounded-2xl hover:bg-purple-700 transition-all duration-300 shadow-sm hover:shadow-lg">
+              <i class="fa-solid fa-microscope text-2xl text-purple-700 group-hover:text-white"></i>
+              <span class="font-bold text-gray-800 group-hover:text-white">Research Profile</span>
+            </a>
+          </div>
+        {% endif %}
+      </div>
+      <div class="min-h-screen flex items-center justify-center p-6">
+        <div class="w-full max-w-2xl bg-[#0b1224] border border-gray-800 rounded-2xl p-8 shadow-2xl">
+          <h2 class="text-2xl font-semibold text-white mb-8">Send a Message</h2>
+
+          {% if messages %}
+            {% for message in messages %}
+              <div class="mb-4 p-3 rounded {% if message.tags == 'success' %}
+                  bg-green-500/20 text-green-400
+                {% else %}
+                  bg-red-500/20 text-red-400
+                {% endif %}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+
+          <form action="{% url 'contact_form_submit' %}" method="POST" class="space-y-4">
+            {% csrf_token %}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <input type="text" name="name" placeholder="Your Name" required class="w-full bg-[#11192e] border border-gray-700 rounded-lg py-3 px-4 text-gray-300 focus:outline-none focus:border-cyan-500 transition-all" />
+
+              <input type="email" name="email" placeholder="Your Email" required class="w-full bg-[#11192e] border border-gray-700 rounded-lg py-3 px-4 text-gray-300 focus:outline-none focus:border-cyan-500 transition-all" />
+            </div>
+
+            <input type="text" name="subject" placeholder="Subject" required class="w-full bg-[#11192e] border border-gray-700 rounded-lg py-3 px-4 text-gray-300 focus:outline-none focus:border-cyan-500 transition-all" />
+
+            <textarea name="message" rows="6" placeholder="Write your message..." required class="w-full bg-[#11192e] border border-gray-700 rounded-lg py-3 px-4 text-gray-300 focus:outline-none focus:border-cyan-500 transition-all resize-none"></textarea>
+
+            <button type="submit" class="bg-[#00a3e0] hover:bg-[#008bc0] text-white font-medium py-3 px-8 rounded-lg transition-all duration-300 shadow-lg active:scale-95">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

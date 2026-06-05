@@ -1,0 +1,32 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Skills & Expertise</title>
+    {% tailwind_css %}
+  </head>
+  <body>
+    {% block nav %}
+      {% include 'theam.html' %}
+    {% endblock %}
+    <main class="mt-30 m-10">
+      <h1 class="text-5xl font-bold">Skills <span class="text-blue-600">&</span> Expertise</h1>
+      <p class="mt-10">{{ skill_text }}</p>
+      <div class="flex flex-wrap gap-6 mt-10">
+        {% for item in skills %}
+          <div class="bg-white border border-gray-100 rounded-3xl p-8 shadow-sm hover:shadow-2xl transition-all duration-300 w-full group">
+            <div class="w-16 h-16 mx-auto mb-6 bg-blue-50 rounded-2xl flex items-center justify-center group-hover:bg-blue-600 transition-colors duration-300">
+              <img src="{{ item.icon.url }}" alt="{{ item.title }}" class="w-8 h-8 object-contain group-hover:invert transition-all duration-300" />
+            </div>
+
+            <h2 class="text-2xl font-bold text-gray-900 text-center mb-4">{{ item.title }}</h2>
+
+            <p class="text-gray-600 text-center leading-relaxed">{{ item.description }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    </main>
+  </body>
+</html>

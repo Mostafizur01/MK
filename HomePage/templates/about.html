@@ -1,0 +1,36 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About</title>
+    {% tailwind_css %}
+  </head>
+  <body>
+    {% block nav %}
+      {% include 'theam.html' %}
+    {% endblock %}
+    <main class="mt-30 m-10">
+      <h1 class="font-bold text-5xl">About Me</h1>
+      <p class="mt-10">{{ about_text.pragraph }}</p>
+      {% for item in about_data %}
+        <div class="flex gap-4">
+          <div class="flex border-2 gap-2 border-green-600 rounded-2xl">
+            <img src="{% static 'images/about.jpg' %}" alt="" class="w-12 h-12 rounded-lg"/>
+            <div class="p-4 flex flex-col gap-4">
+              <h1>{{ item.title }}</h1>
+              <p>{{ item.description }}</p>
+            </div>
+          </div>
+          <div>
+            <h1>{{ item.heading }}</h1>
+            <p>{{ item.content }}</p>
+          </div>
+        </div>
+      {% endfor %}
+    </main>
+
+    <script src="{% static 'js/about.js' %}"></script>
+  </body>
+</html>

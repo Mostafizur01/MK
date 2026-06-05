@@ -1,0 +1,33 @@
+{% load static tailwind_tags %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Field Gallery</title>
+    {% tailwind_css %}
+  </head>
+  <body>
+    {% block nav %}
+      {% include 'theam.html' %}
+    {% endblock %}
+    <main class="mt-30 m-10 gap-6">
+      <h1 class="text-5xl font-bold">Field Gallery</h1>
+      <p class="mt-10">{{ gallery_text.description }}</p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        {% for item in gallery %}
+          <a href="{{ item.link }}" target="_blank" class="block bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden group">
+            <div class="relative overflow-hidden h-56">
+              <img src="{{ item.image.url }}" alt="{{ item.caption }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            </div>
+
+            <div class="p-6">
+              <p class="text-xs font-bold text-blue-600 uppercase tracking-widest">Photo</p>
+              <h2 class="text-2xl font-bold text-gray-900 mt-2">{{ item.caption }}</h2>
+            </div>
+          </a>
+        {% endfor %}
+      </div>
+    </main>
+  </body>
+</html>

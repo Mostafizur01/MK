@@ -70,6 +70,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'HomePage.context_processors.global_resume',
             ],
         },
     },
@@ -132,3 +133,14 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 
 NPM_BIN_PATH = r'C:\Program Files\nodejs\npm.cmd'
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'mkorpon.cu@gmail.com' 
+EMAIL_HOST_PASSWORD = 'zkqq lcpy lnci qlke'   
+DEFAULT_FROM_EMAIL = 'Contact Form <mkorpon.cu@gmail.com>'
